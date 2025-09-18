@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PouDia - Jogo Educativo em Diabetes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#f2f9ff, #d6ecfa);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #2c6da4;
+    }
+    #game {
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+    #pou {
+      font-size: 80px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .alimentar { background: #4CAF50; color: white; }
+    .medir { background: #2196F3; color: white; }
+    .insulina { background: #FF9800; color: white; }
+    .atividade { background: #9C27B0; color: white; }
+    #status {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>PouDia 🩺</h1>
+  <p>Aprenda brincando a cuidar do diabetes tipo 1!</p>
+  <div id="game">
+    <div id="pou">🟤</div>
+    <p id="status">Glicemia: 100 mg/dL</p>
+    <button class="alimentar" onclick="alimentar()">🍎 Alimentar</button>
+    <button class="medir" onclick="medir()">🩸 Medir glicemia</button>
+    <button class="insulina" onclick="insulina()">💉 Aplicar insulina</button>
+    <button class="atividade" onclick="atividade()">⚽ Atividade física</button>
+  </div>
+
+  <script>
+    let glicemia = 100;
+
+    function atualizar() {
+      document.getElementById('status').innerText = "Glicemia: " + glicemia + " mg/dL";
+      if (glicemia < 70) {
+        alert("⚠️ Hipoglicemia! Ofereça alimento.");
+      }
+      if (glicemia > 180) {
+        alert("⚠️ Hiperglicemia! Considere insulina.");
+      }
+    }
+
+    function alimentar() {
+      glicemia += 30;
+      atualizar();
+    }
+
+    function medir() {
+      alert("A glicemia está em " + glicemia + " mg/dL.");
+    }
+
+    function insulina() {
+      glicemia -= 40;
+      atualizar();
+    }
+
+    function atividade() {
+      glicemia -= 20;
+      atualizar();
+    }
+  </script>
+</body>
+</html>
